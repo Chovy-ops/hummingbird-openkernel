@@ -1,0 +1,11 @@
+build/
+build-lite/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.jsonl
+*.summary.json
+*.log
+/tmp/
+%TEMP%/
+%s/

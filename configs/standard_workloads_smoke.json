@@ -1,0 +1,51 @@
+{
+  "require_torch_cuda": false,
+  "device": "cpu",
+  "warmup_rounds": 0,
+  "gpu_metrics_interval_ms": 0,
+  "harvest_efficiency": 0.72,
+  "large_bubble_min_us": 40000,
+  "max_workers": 3,
+  "small_bubble_min_us": 500,
+  "split_tick_us": 140,
+  "tail_drain_us": 100000,
+  "trace": "/root/hummingbird/datasets/fixtures/request_trace.jsonl",
+  "output_log": "/tmp/hb_standard_workloads_smoke.jsonl",
+  "summary": "/tmp/hb_standard_workloads_smoke_summary.json",
+  "tasks": [
+    {
+      "name": "resnet50_infer_smoke",
+      "type": "resnet50_inference",
+      "priority": "high",
+      "concurrency": 1,
+      "batch_size": 1,
+      "input_size": 32,
+      "slo_us": 50000,
+      "synthetic_iters": 8
+    },
+    {
+      "name": "transformer_infer_smoke",
+      "type": "transformer_inference",
+      "priority": "high",
+      "concurrency": 1,
+      "batch_size": 1,
+      "seq_len": 16,
+      "d_model": 32,
+      "num_heads": 4,
+      "num_layers": 1,
+      "slo_us": 80000,
+      "synthetic_iters": 8
+    },
+    {
+      "name": "mobilenetv2_train_smoke",
+      "type": "mobilenetv2_training",
+      "priority": "low",
+      "concurrency": 1,
+      "batch_size": 1,
+      "input_size": 32,
+      "micro_batch_size": 1,
+      "grad_accum_steps": 1,
+      "synthetic_iters": 8
+    }
+  ]
+}
